@@ -1,0 +1,30 @@
+{
+  "model": "deep_cnn",
+  "split": "test",
+  "test_samples": 7172,
+  "total_errors": 0,
+  "accuracy": 1.0,
+  "top5_directed_confusions": [],
+  "top5_undirected_pairs": [],
+  "focus_pairs_MN_RU_GH": [
+    {
+      "pair": "M/N",
+      "M_as_N": 0,
+      "N_as_M": 0,
+      "total": 0
+    },
+    {
+      "pair": "R/U",
+      "R_as_U": 0,
+      "U_as_R": 0,
+      "total": 0
+    },
+    {
+      "pair": "G/H",
+      "G_as_H": 0,
+      "H_as_G": 0,
+      "total": 0
+    }
+  ],
+  "figure": "error_analysis_examples.png"
+}

@@ -18,15 +18,21 @@ Place `sign_mnist_train.csv.gz` and `sign_mnist_test.csv.gz` in `data/` (already
 # Quick smoke test (writes only to scratch/)
 .venv\Scripts\python run_all.py --smoke
 
-# Full Turn 1 pipeline (A-03 to A-08 + summary table; NO test evaluation)
+# Full training pipeline (NO test evaluation)
 .venv\Scripts\python run_all.py
 
-# Individual modules
+# Individual Turn 1 & Turn 2 modules
 .venv\Scripts\python -m src.eda
 .venv\Scripts\python -m src.baselines [--smoke]
 .venv\Scripts\python -m src.simple_cnn [--smoke]
 .venv\Scripts\python -m src.transfer [--smoke]
 .venv\Scripts\python -m src.ablations [--smoke]
+.venv\Scripts\python -m src.deep_cnn [--smoke]
+.venv\Scripts\python -m src.evaluate_final --dry-run-val
+.venv\Scripts\python -m src.evaluate_final --run-test   # single frozen test run
+.venv\Scripts\python -m src.error_analysis
+.venv\Scripts\python -m src.gradcam
+.venv\Scripts\python -m src.robustness
 ```
 
 ## Key Rules

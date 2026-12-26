@@ -1,8 +1,8 @@
 # Author: Adnan
-"""End-to-end runner for Turn 1 pipeline (A-03 EDA through A-08 ablations).
+# Edited by Ahmed: add Turn 2 stages (deep_cnn, optional --run-test evaluation, analysis, robustness).
+"""End-to-end runner for Turn 1 + Turn 2 pipeline.
 
-Does NOT run the test set evaluation. Test evaluation is reserved for Turn 2
-after both teammates agree models are frozen.
+Test set evaluation only runs when --run-test is explicitly passed.
 
 Author: Adnan
 """
@@ -11,43 +11,72 @@ from __future__ import annotations
 
 import argparse
 
-from src import ablations, baselines, eda, simple_cnn, transfer
+from src import (
+    ablations,
+    baselines,
+    deep_cnn,
+    eda,
+    error_analysis,
+    evaluate_final,
+    gradcam,
+    robustness,
+    simple_cnn,
+    transfer,
+)
 from src.metrics import build_results_table
 
 
 def main() -> None:
-    """Run Turn 1 stages in order and rebuild results/summary.{csv,md}.
+    """Run pipeline stages in order and rebuild results/summary.{csv,md}.
 
     Author: Adnan
     """
-    parser = argparse.ArgumentParser(description="Run Sign Language MNIST Turn 1 pipeline.")
+    parser = argparse.ArgumentParser(description="Run Sign Language MNIST pipeline.")
     parser.add_argument(
         "--smoke",
         action="store_true",
         help="Run quick 1-epoch smoke tests writing only to scratch/.",
     )
+    parser.add_argument(
+        "--run-test",
+        action="store_true",
+        help="Run frozen final test evaluation and post-test analysis (Turn 2).",
+    )
     args = parser.parse_args()
 
-    print("=== [1/6] A-03: EDA ===")
+    print("=== [1/9] A-03: EDA ===")
     if not args.smoke:
         eda.run_eda()
     else:
         print("Skipping full EDA figure generation in --smoke mode.")
 
-    print("=== [2/6] A-05: Baselines (logreg, mlp) ===")
+    print("=== [2/9] A-05: Baselines (logreg, mlp) ===")
     baselines.train(smoke=args.smoke)
 
-    print("=== [3/6] A-06: SimpleCNN (plain & aug) ===")
+    print("=== [3/9] A-06: SimpleCNN (plain & aug) ===")
     simple_cnn.train(smoke=args.smoke)
 
-    print("=== [4/6] A-07: Transfer learning (ResNet18) ===")
+    print("=== [4/9] A-07: Transfer learning (ResNet18) ===")
     transfer.train(smoke=args.smoke)
 
-    print("=== [5/6] A-08: Ablations (15 epochs each) ===")
+    print("=== [5/9] A-08: Ablations (15 epochs each) ===")
     ablations.train(smoke=args.smoke)
 
-    print("=== [6/6] Build results table ===")
+    print("=== [6/9] B-03: DeepCNN ===")
+    deep_cnn.train(smoke=args.smoke)
+
+    print("=== [7/9] B-05: Final test evaluation (guarded by --run-test) ===")
+    if args.run_test and not args.smoke:
+        evaluate_final.run_evaluation(run_test=True)
+        print("=== [8/9] B-06/B-07: Error analysis & Grad-CAM ===")
+        error_analysis.run_error_analysis()
+        gradcam.run_gradcam()
+    else:
+        print("Skipping test evaluation (pass --run-test without --smoke to run once).")
+
+    print("=== [9/9] B-09: Robustness & summary table ===")
     if not args.smoke:
+        robustness.run_robustness()
         df = build_results_table()
         print(df.to_string(index=False))
     else:

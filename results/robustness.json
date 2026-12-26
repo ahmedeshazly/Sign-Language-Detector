@@ -1,0 +1,47 @@
+[
+  {
+    "perturbation": "clean",
+    "setting": "none",
+    "val_accuracy": 1.0
+  },
+  {
+    "perturbation": "gaussian_noise",
+    "setting": "sigma=0.05",
+    "val_accuracy": 0.962666181023493
+  },
+  {
+    "perturbation": "gaussian_noise",
+    "setting": "sigma=0.1",
+    "val_accuracy": 0.45729375341467854
+  },
+  {
+    "perturbation": "gaussian_noise",
+    "setting": "sigma=0.2",
+    "val_accuracy": 0.1016208340921508
+  },
+  {
+    "perturbation": "brightness",
+    "setting": "delta=-0.2",
+    "val_accuracy": 1.0
+  },
+  {
+    "perturbation": "brightness",
+    "setting": "delta=+0.2",
+    "val_accuracy": 0.9985430704789656
+  },
+  {
+    "perturbation": "rotation",
+    "setting": "5 deg",
+    "val_accuracy": 1.0
+  },
+  {
+    "perturbation": "rotation",
+    "setting": "10 deg",
+    "val_accuracy": 1.0
+  },
+  {
+    "perturbation": "rotation",
+    "setting": "20 deg",
+    "val_accuracy": 0.989801493352759
+  }
+]

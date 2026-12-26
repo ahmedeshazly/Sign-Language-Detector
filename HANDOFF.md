@@ -1,36 +1,52 @@
 # HANDOFF.md
 
-- **From:** Adnan (Person A)
-- **To:** Ahmed (Person B)
+- **From:** Ahmed (Person B)
+- **To:** Adnan (Person A)
 - **Date:** 2026-12-26
-- **Finished step IDs:** A-01, A-02, A-03, A-04, A-05, A-06, A-07, A-08, A-09, A-10
-- **Models frozen:** yes (Adnan's Turn 1 models are frozen; Ahmed should confirm after `deep_cnn` before running `--run-test`)
+- **Finished step IDs:** B-00, B-01, B-02, B-03, B-04, B-05, B-06, B-07, B-08, B-09, B-10, B-12 (B-11 personal summary left for Ahmed)
+- **Models frozen:** yes (all 6 models evaluated once on the held-out test set via `--run-test`; do NOT re-tune)
 
 ## How to run
 ```powershell
 python -m venv .venv
 .venv\Scripts\pip install -r requirements.txt
-.venv\Scripts\python run_all.py --smoke   # quick check in scratch/
-.venv\Scripts\python run_all.py           # full Turn 1 pipeline (no test set)
+.venv\Scripts\python run_all.py --smoke          # quick check in scratch/
+.venv\Scripts\python -m src.evaluate_final --dry-run-val
+.venv\Scripts\python -m src.error_analysis
+.venv\Scripts\python -m src.gradcam
+.venv\Scripts\python -m src.robustness
 ```
-Individual loaders follow `AGENTS.md` contract: `load(name) -> predict(images_uint8) -> labels 0-23`.
-- Checkpoints: `models/logreg.joblib`, `models/mlp.pt`, `models/simple_cnn.pt`, `models/simple_cnn_aug.pt`, `models/transfer.pt` (42.76 MB).
+Note: `results/*_test.json` already exist. `evaluate_final.py` refuses to re-run `--run-test` without `--force`.
 
-## Validation table (`results/summary.md`)
-| model | split | accuracy | macro_f1 | notes |
-|---|---|---:|---:|---|
-| simple_cnn | val | 1.000000 | 1.000000 | 30 epochs, no aug |
-| simple_cnn_aug | val | 1.000000 | 1.000000 | best ep 18, early stopped ep 23 |
-| transfer | val | 1.000000 | 1.000000 | ResNet18 two-phase, best ep 4, 42.76 MB |
-| logreg | val | 0.999272 | 0.999292 | `max_iter=200`, `ConvergenceWarning` |
-| mlp | val | 0.994719 | 0.994894 | 784-512-256-24, best ep 23 |
+## Final Validation & Test Table (`results/summary.md`)
+| model | val accuracy | test accuracy | test macro_f1 | drop (pp) | test errors / 7,172 |
+|---|---:|---:|---:|---:|---:|
+| deep_cnn | 1.000000 | **1.000000** | 1.000000 | 0.00 | 0 |
+| transfer | 1.000000 | **0.999303** | 0.999444 | 0.07 | 5 |
+| simple_cnn_aug | 1.000000 | **0.997630** | 0.997639 | 0.24 | 17 |
+| simple_cnn | 1.000000 | **0.982432** | 0.982960 | 1.76 | 126 |
+| mlp | 0.994719 | **0.781372** | 0.761260 | 21.33 | 1,568 |
+| logreg | 0.999272 | **0.697434** | 0.674162 | 30.18 | 2,170 |
 
-See `results/ablations/summary.md` for the 6 single-factor 15-epoch ablations.
+## Robustness on Validation Only (`results/robustness.csv`)
+| perturbation | setting | val_accuracy |
+|---|---|---:|
+| clean | none | 1.000000 |
+| gaussian_noise | sigma=0.05 | 0.962666 |
+| gaussian_noise | sigma=0.1 | 0.457294 |
+| gaussian_noise | sigma=0.2 | 0.101621 |
+| brightness | delta=-0.2 | 1.000000 |
+| brightness | delta=+0.2 | 0.998543 |
+| rotation | 5 deg | 1.000000 |
+| rotation | 10 deg | 1.000000 |
+| rotation | 20 deg | 0.989801 |
 
 ## Known issues & limitations
-- **Near-duplicate risk (EDA A-03):** 0 exact byte-identical duplicates within or across splits (`exact_leakage_detected: False`), **but** 10/10 sampled validation images matched their nearest training neighbor's class, with normalized L2 distances as low as `0.0873` (`H`) and `0.1161` (`E`). Validation scores are therefore optimistic; the true test set (`--run-test` in Turn 2) will give the real generalization picture.
-- **LogReg convergence warning:** `lbfgs` hit `max_iter=200` without full convergence (kept at `200` per spec and logged inside `results/logreg_val.json`).
-- **Environment note:** Trained on CUDA (`NVIDIA GeForce RTX 3050`, `torch==2.5.1+cu121`).
+- **Zero test errors for `deep_cnn`:** Error analysis and Grad-CAM confirm `0/7,172` wrong test predictions (`M/N=0`, `R/U=0`, `G/H=0`), so the "Wrong" row of `figures/gradcam_deep_cnn.png` is intentionally blank. Context from smaller models (`simple_cnn`: `Y->V 39`, `G->H 31`; `simple_cnn_aug`: `G->T 13`, `E->S 4`; `transfer`: `E->M 3`, `Y->S 1`, `M->N 1`) is documented in `slides/ahmed.md`.
+- **Gaussian noise fragility:** `deep_cnn` drops to `0.457` at `sigma=0.1` and `0.102` at `sigma=0.2` because training augmentation only used `RandomAffine`.
+- **Near-duplicate val leakage:** As found in A-03, val accuracy is optimistic for `logreg` and `mlp`, which drop 30.18 pp and 21.33 pp on test.
+- **sklearn version warning:** Local env had `scikit-learn 1.8.0` vs `1.10.0` in `requirements.txt` (`InconsistentVersionWarning`, predictions matched identically).
+- **Environment note:** Trained `deep_cnn` on CUDA (`NVIDIA GeForce RTX 3070 Ti`, `torch==2.5.1+cu121`). Checkpoint `models/deep_cnn.pt` is `4.41 MB`.
 
 ## Next step
-Ahmed (Person B) begins Turn 2 (`B-01` onward: `deep_cnn`, then after both agree models are frozen, `--run-test` final evaluation, error analysis, Grad-CAM, robustness, slides 7–12).
+Adnan (Person A) begins Turn 3 (closing review, merge test numbers into slides 4–6 using `slides/ahmed.md`, final presentation polish). Ahmed still needs to write his own 3–4 sentence summary for B-11.
