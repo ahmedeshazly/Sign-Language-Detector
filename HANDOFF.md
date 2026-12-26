@@ -4,7 +4,7 @@
 - **To:** Ahmed (Person B)
 - **Date:** 2026-12-26
 - **Finished step IDs:** A-01, A-02, A-03, A-04, A-05, A-06, A-07, A-08, A-09, A-10
-- **Models frozen:** no (waiting for Adnan's confirmation before Ahmed runs final `--run-test`)
+- **Models frozen:** yes (Adnan's Turn 1 models are frozen; Ahmed should confirm after `deep_cnn` before running `--run-test`)
 
 ## How to run
 ```powershell
