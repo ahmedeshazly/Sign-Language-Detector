@@ -1,0 +1,68 @@
+[
+  {
+    "experiment": "base",
+    "change": "none (simple_cnn_aug base)",
+    "augment": true,
+    "dropout": 0.5,
+    "lr": 0.001,
+    "epochs": 15,
+    "best_epoch": 14,
+    "val_accuracy": 1.0,
+    "val_macro_f1": 1.0
+  },
+  {
+    "experiment": "no_aug",
+    "change": "augment=False",
+    "augment": false,
+    "dropout": 0.5,
+    "lr": 0.001,
+    "epochs": 15,
+    "best_epoch": 14,
+    "val_accuracy": 1.0,
+    "val_macro_f1": 1.0
+  },
+  {
+    "experiment": "dropout_0",
+    "change": "dropout=0.0",
+    "augment": true,
+    "dropout": 0.0,
+    "lr": 0.001,
+    "epochs": 15,
+    "best_epoch": 14,
+    "val_accuracy": 0.999636,
+    "val_macro_f1": 0.999603
+  },
+  {
+    "experiment": "dropout_025",
+    "change": "dropout=0.25",
+    "augment": true,
+    "dropout": 0.25,
+    "lr": 0.001,
+    "epochs": 15,
+    "best_epoch": 14,
+    "val_accuracy": 0.999818,
+    "val_macro_f1": 0.999822
+  },
+  {
+    "experiment": "lr_1e2",
+    "change": "lr=1e-2",
+    "augment": true,
+    "dropout": 0.5,
+    "lr": 0.01,
+    "epochs": 15,
+    "best_epoch": 14,
+    "val_accuracy": 0.999454,
+    "val_macro_f1": 0.999456
+  },
+  {
+    "experiment": "lr_1e4",
+    "change": "lr=1e-4",
+    "augment": true,
+    "dropout": 0.5,
+    "lr": 0.0001,
+    "epochs": 15,
+    "best_epoch": 15,
+    "val_accuracy": 0.996176,
+    "val_macro_f1": 0.996096
+  }
+]
