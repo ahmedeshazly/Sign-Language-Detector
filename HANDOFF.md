@@ -3,7 +3,7 @@
 - **From:** Ahmed (Person B)
 - **To:** Adnan (Person A)
 - **Date:** 2026-12-26
-- **Finished step IDs:** B-00, B-01, B-02, B-03, B-04, B-05, B-06, B-07, B-08, B-09, B-10, B-12 (B-11 personal summary left for Ahmed)
+- **Finished step IDs:** B-00, B-01, B-02, B-03, B-04, B-05, B-06, B-07, B-08, B-09, B-10, B-11, B-12
 - **Models frozen:** yes (all 6 models evaluated once on the held-out test set via `--run-test`; do NOT re-tune)
 
 ## How to run
@@ -48,5 +48,8 @@ Note: `results/*_test.json` already exist. `evaluate_final.py` refuses to re-run
 - **sklearn version warning:** Local env had `scikit-learn 1.8.0` vs `1.10.0` in `requirements.txt` (`InconsistentVersionWarning`, predictions matched identically).
 - **Environment note:** Trained `deep_cnn` on CUDA (`NVIDIA GeForce RTX 3070 Ti`, `torch==2.5.1+cu121`). Checkpoint `models/deep_cnn.pt` is `4.41 MB`.
 
+## B-11 Summary of Adnan's Turn 1 Code
+Adnan's pipeline is cleanly structured around `src/common.py`, which fixes `SEED=42`, loads the gzipped CSVs while remapping labels above 9 down by 1 (skipping `J`), creates the 80/20 stratified train/val split, and provides `DataLoader`s with training-only `RandomAffine` augmentation (no horizontal flips). `src/train_utils.py` implements a shared PyTorch `fit()` loop with cross-entropy loss, optional LR scheduling, early stopping, best-validation-loss checkpoint restoration, and curve plotting, while `src/metrics.py` handles evaluation JSON logging, confusion matrices, and the aggregated `summary.{csv,md}` tables. `src/eda.py` checks class balance, pixel statistics, and exact/near-duplicate leakage across splits (finding 0 exact duplicates but close L2 nearest neighbors between val and train). Finally, `baselines.py` (`logreg`, `mlp`), `simple_cnn.py` (plain and augmented 3-block CNNs), `transfer.py` (two-phase ResNet18 resizing to 64×64 and normalizing inside `forward`), and `ablations.py` all follow the shared `train(smoke)` / `load(name) -> predict(images_uint8)` contract so every model could be evaluated identically.
+
 ## Next step
-Adnan (Person A) begins Turn 3 (closing review, merge test numbers into slides 4–6 using `slides/ahmed.md`, final presentation polish). Ahmed still needs to write his own 3–4 sentence summary for B-11.
+Adnan (Person A) begins Turn 3 (closing review, merge test numbers into slides 4–6 using `slides/ahmed.md`, final presentation polish).
