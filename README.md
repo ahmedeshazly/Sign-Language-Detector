@@ -3,8 +3,8 @@
 24-class American Sign Language (ASL) fingerspelling classifier (`A`–`Y`, excluding motion letters `J` and `Z`) built in PyTorch and scikit-learn.
 
 ## Team & Ownership
-- **Adnan (Person A)** — Turn 1: setup, data, metrics, training loop, EDA, augmentation, baselines (`logreg`, `mlp`), `simple_cnn` / `simple_cnn_aug`, `transfer` (ResNet18), ablations, slides 1–6. Turn 3: closing review.
-- **Ahmed (Person B, repo owner)** — Turn 2: `deep_cnn`, final test evaluation (`--run-test`), error analysis, Grad-CAM, robustness, slides 7–12.
+- **Adnan** — Turn 1: setup, data, metrics, training loop, EDA, augmentation, baselines (`logreg`, `mlp`), `simple_cnn` / `simple_cnn_aug`, `transfer` (ResNet18), ablations, slides 1–6. Turn 3: closing review.
+- **Ahmed** — Turn 2: `deep_cnn`, final test evaluation (`--run-test`), error analysis, Grad-CAM, robustness, slides 7–12.
 
 ## Setup
 ```powershell
