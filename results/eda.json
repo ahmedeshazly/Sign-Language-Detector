@@ -1,0 +1,220 @@
+{
+  "seed": 42,
+  "letters": "ABCDEFGHIKLMNOPQRSTUVWXY",
+  "shapes": {
+    "train": [
+      21964,
+      28,
+      28
+    ],
+    "val": [
+      5491,
+      28,
+      28
+    ],
+    "test": [
+      7172,
+      28,
+      28
+    ]
+  },
+  "class_counts": {
+    "train": {
+      "A": 901,
+      "B": 808,
+      "C": 915,
+      "D": 957,
+      "E": 766,
+      "F": 963,
+      "G": 872,
+      "H": 810,
+      "I": 930,
+      "K": 891,
+      "L": 993,
+      "M": 844,
+      "N": 921,
+      "O": 957,
+      "P": 870,
+      "Q": 1023,
+      "R": 1035,
+      "S": 959,
+      "T": 949,
+      "U": 929,
+      "V": 866,
+      "W": 980,
+      "X": 931,
+      "Y": 894
+    },
+    "val": {
+      "A": 225,
+      "B": 202,
+      "C": 229,
+      "D": 239,
+      "E": 191,
+      "F": 241,
+      "G": 218,
+      "H": 203,
+      "I": 232,
+      "K": 223,
+      "L": 248,
+      "M": 211,
+      "N": 230,
+      "O": 239,
+      "P": 218,
+      "Q": 256,
+      "R": 259,
+      "S": 240,
+      "T": 237,
+      "U": 232,
+      "V": 216,
+      "W": 245,
+      "X": 233,
+      "Y": 224
+    },
+    "test": {
+      "A": 331,
+      "B": 432,
+      "C": 310,
+      "D": 245,
+      "E": 498,
+      "F": 247,
+      "G": 348,
+      "H": 436,
+      "I": 288,
+      "K": 331,
+      "L": 209,
+      "M": 394,
+      "N": 291,
+      "O": 246,
+      "P": 347,
+      "Q": 164,
+      "R": 144,
+      "S": 246,
+      "T": 248,
+      "U": 266,
+      "V": 346,
+      "W": 206,
+      "X": 267,
+      "Y": 332
+    }
+  },
+  "pixel_stats": {
+    "train": {
+      "min": 0,
+      "max": 255,
+      "mean": 159.3028,
+      "std": 48.7607
+    },
+    "val": {
+      "min": 0,
+      "max": 255,
+      "mean": 159.2439,
+      "std": 48.8047
+    },
+    "test": {
+      "min": 0,
+      "max": 255,
+      "mean": 160.5711,
+      "std": 49.0426
+    }
+  },
+  "duplicates": {
+    "train_total": 21964,
+    "val_total": 5491,
+    "test_total": 7172,
+    "unique_in_train": 21964,
+    "unique_in_val": 5491,
+    "unique_in_test": 7172,
+    "exact_dups_within_train": 0,
+    "exact_dups_within_val": 0,
+    "exact_dups_within_test": 0,
+    "exact_overlap_train_val_unique": 0,
+    "exact_overlap_train_val_rows": 0,
+    "exact_overlap_train_test_unique": 0,
+    "exact_overlap_train_test_rows": 0,
+    "exact_overlap_val_test_unique": 0
+  },
+  "exact_leakage_detected": false,
+  "nearest_neighbors_val_to_train": [
+    {
+      "val_index": 471,
+      "val_label": "Q",
+      "nearest_train_index": 3622,
+      "nearest_train_label": "Q",
+      "same_label": true,
+      "l2_distance_normalized": 0.5224
+    },
+    {
+      "val_index": 489,
+      "val_label": "E",
+      "nearest_train_index": 16002,
+      "nearest_train_label": "E",
+      "same_label": true,
+      "l2_distance_normalized": 0.1161
+    },
+    {
+      "val_index": 517,
+      "val_label": "C",
+      "nearest_train_index": 1561,
+      "nearest_train_label": "C",
+      "same_label": true,
+      "l2_distance_normalized": 0.7509
+    },
+    {
+      "val_index": 1106,
+      "val_label": "O",
+      "nearest_train_index": 19658,
+      "nearest_train_label": "O",
+      "same_label": true,
+      "l2_distance_normalized": 0.309
+    },
+    {
+      "val_index": 2375,
+      "val_label": "E",
+      "nearest_train_index": 281,
+      "nearest_train_label": "E",
+      "same_label": true,
+      "l2_distance_normalized": 0.6786
+    },
+    {
+      "val_index": 2407,
+      "val_label": "H",
+      "nearest_train_index": 2130,
+      "nearest_train_label": "H",
+      "same_label": true,
+      "l2_distance_normalized": 0.0873
+    },
+    {
+      "val_index": 3589,
+      "val_label": "N",
+      "nearest_train_index": 17630,
+      "nearest_train_label": "N",
+      "same_label": true,
+      "l2_distance_normalized": 0.1637
+    },
+    {
+      "val_index": 3827,
+      "val_label": "I",
+      "nearest_train_index": 21123,
+      "nearest_train_label": "I",
+      "same_label": true,
+      "l2_distance_normalized": 1.0816
+    },
+    {
+      "val_index": 4243,
+      "val_label": "D",
+      "nearest_train_index": 2662,
+      "nearest_train_label": "D",
+      "same_label": true,
+      "l2_distance_normalized": 0.7817
+    },
+    {
+      "val_index": 4711,
+      "val_label": "V",
+      "nearest_train_index": 4507,
+      "nearest_train_label": "V",
+      "same_label": true,
+      "l2_distance_normalized": 0.475
+    }
+  ]
+}
