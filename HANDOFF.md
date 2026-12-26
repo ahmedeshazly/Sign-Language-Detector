@@ -3,7 +3,7 @@
 - **From:** Ahmed (Person B)
 - **To:** Adnan (Person A)
 - **Date:** 2026-12-26
-- **Finished step IDs:** B-00, B-01, B-02, B-03, B-04, B-05, B-06, B-07, B-08, B-09, B-10, B-11, B-12
+- **Finished step IDs:** A-01..A-10, B-00..B-12, A-11, A-12 (all turns complete)
 - **Models frozen:** yes (all 6 models evaluated once on the held-out test set via `--run-test`; do NOT re-tune)
 
 ## How to run
@@ -51,5 +51,8 @@ Note: `results/*_test.json` already exist. `evaluate_final.py` refuses to re-run
 ## B-11 Summary of Adnan's Turn 1 Code
 Adnan's pipeline is cleanly structured around `src/common.py`, which fixes `SEED=42`, loads the gzipped CSVs while remapping labels above 9 down by 1 (skipping `J`), creates the 80/20 stratified train/val split, and provides `DataLoader`s with training-only `RandomAffine` augmentation (no horizontal flips). `src/train_utils.py` implements a shared PyTorch `fit()` loop with cross-entropy loss, optional LR scheduling, early stopping, best-validation-loss checkpoint restoration, and curve plotting, while `src/metrics.py` handles evaluation JSON logging, confusion matrices, and the aggregated `summary.{csv,md}` tables. `src/eda.py` checks class balance, pixel statistics, and exact/near-duplicate leakage across splits (finding 0 exact duplicates but close L2 nearest neighbors between val and train). Finally, `baselines.py` (`logreg`, `mlp`), `simple_cnn.py` (plain and augmented 3-block CNNs), `transfer.py` (two-phase ResNet18 resizing to 64×64 and normalizing inside `forward`), and `ablations.py` all follow the shared `train(smoke)` / `load(name) -> predict(images_uint8)` contract so every model could be evaluated identically.
 
+## A-11 Summary of Ahmed's Turn 2 Code
+Ahmed's `src/deep_cnn.py` implements a compact 3-stage VGG-style CNN (64/128/256 channels, two `Conv 3x3 + BN + ReLU` layers per stage) using global average pooling and `Dropout(0.4)` instead of a large flatten head, keeping `models/deep_cnn.pt` at 4.41 MB while reaching 1.000000 on both validation and test. `src/evaluate_final.py` safely enforces the single-use test rule—requiring `--run-test`, checking all six checkpoints exist, refusing to overwrite existing `*_test.json` files without `--force`, and reproducing all validation metrics via `--dry-run-val`. `src/error_analysis.py` and `src/gradcam.py` inspect the frozen test predictions (0/7,172 errors for `deep_cnn`, Grad-CAM hooked on `stage3[1][0]` at 7×7 before the final `MaxPool`), and `src/robustness.py` measures validation-only stability under brightness, rotation, and Gaussian noise (revealing strong rotation invariance but severe collapse at `sigma >= 0.1`). All metrics in `HANDOFF.md` and `slides/ahmed.md` match the raw `results/*.json` files exactly.
+
 ## Next step
-Adnan (Person A) begins Turn 3 (closing review, merge test numbers into slides 4–6 using `slides/ahmed.md`, final presentation polish).
+All turns complete (Turn 1, Turn 2, Turn 3). Ready for final presentation.

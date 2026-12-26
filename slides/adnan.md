@@ -43,16 +43,16 @@ Explain why we use gentle affine jitter without horizontal flips and prove that 
 ---
 
 ## Slide 4: Baselines & Simple CNN
-- `logreg` (flattened `[0, 1]`, `max_iter=200`): val accuracy **0.9993**, macro F1 **0.9993** (raised `ConvergenceWarning`).
-- `mlp` (`784-512-256-24`, ReLU, dropout `0.3`, Adam `1e-3`): val accuracy **0.9947**, macro F1 **0.9949** (best epoch 23, early stopped at 28).
-- `simple_cnn` (3 blocks 32/64/128, FC 128, dropout `0.5`, no aug): val accuracy **1.0000**, macro F1 **1.0000**.
-- `simple_cnn_aug` (same architecture, augmented): val accuracy **1.0000**, macro F1 **1.0000** (best epoch 18, early stopped at 23).
+- `logreg` (flattened `[0, 1]`, `max_iter=200`): val **0.9993** → test **0.6974** (macro F1 **0.6742**, **−30.18 pp**, 2,170 errors; `ConvergenceWarning`).
+- `mlp` (`784-512-256-24`, ReLU, dropout `0.3`, Adam `1e-3`): val **0.9947** → test **0.7814** (macro F1 **0.7613**, **−21.33 pp**, 1,568 errors; best ep 23).
+- `simple_cnn` (3 blocks 32/64/128, FC 128, dropout `0.5`, no aug): val **1.0000** → test **0.9824** (macro F1 **0.9830**, **−1.76 pp**, 126 errors).
+- `simple_cnn_aug` (same architecture, augmented): val **1.0000** → test **0.9976** (macro F1 **0.9976**, **−0.24 pp**, 17 errors; best ep 18).
 
 **Figure:** `figures/simple_cnn_aug_curves.png`
 
 **Speaker notes:**
 Author: Adnan.
-Point out that even logistic regression hits 99.93% on validation because of near-duplicates across the random split. The CNNs reach 100% validation accuracy cleanly; augmentation slows initial convergence but improves expected robustness on unseen signers.
+Point out the dramatic validation-to-test drop on non-convolutional baselines (`logreg` −30.18 pp, `mlp` −21.33 pp), which directly confirms the near-duplicate risk flagged in Slide 2. Convolutional inductive bias keeps `simple_cnn` at 98.24% test accuracy, and training-only `RandomAffine` augmentation cuts its errors from 126 down to 17 (−86.5%).
 
 ---
 
@@ -61,8 +61,8 @@ Point out that even logistic regression hits 99.93% on validation because of nea
 - Trained with the augmented loader in two phases:
   - Phase 1 (head only, 5 epochs, `lr=1e-3`): reached **0.6281** val accuracy.
   - Phase 2 (all layers, `lr=1e-4`, patience 3): jumped to **0.9995** at epoch 1 and **1.0000** at best epoch 4 (early stopped at 7).
-- Final validation accuracy **1.0000**, macro F1 **1.0000** — matching `simple_cnn_aug` (`1.0000`).
-- Checkpoint `models/transfer.pt` size is **42.76 MB** (under the 50 MB repo limit).
+- Final: val **1.0000** → test **0.9993** (macro F1 **0.9994**, **−0.07 pp**, 5 errors; `E->M: 3`, `Y->S: 1`, `M->N: 1`).
+- Checkpoint `models/transfer.pt` size is **42.76 MB** (under the 50 MB repo limit; ~9.7× larger than `deep_cnn.pt`).
 
 **Figure:** `figures/transfer_curves.png`
 
