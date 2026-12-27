@@ -40,3 +40,27 @@ Per-class counts (min=30, max=30): {'A': 30, ..., 'Y': 30}
 Saved sample grid: figures/paper/external_sample_grid.png
 ```
 **Status:** PASS (720 images, 30 per letter, sample grid visually verified).
+
+---
+
+## P-04 — Frozen models on external data
+**File:** `src/external_eval.py`  
+**Command:** `.venv\Scripts\python -m src.external_eval`  
+**Output:**
+```
+[external_eval] Loaded external dataset: 720 images across 24 classes
+[external_eval] logreg          acc=0.047222 macro_f1=0.039572 best_recall=T(0.20) worst_recall=A(0.00)
+[external_eval] mlp             acc=0.040278 macro_f1=0.039918 best_recall=Q(0.17) worst_recall=C(0.00)
+[external_eval] simple_cnn      acc=0.101389 macro_f1=0.080409 best_recall=P(0.80) worst_recall=A(0.00)
+[external_eval] simple_cnn_aug  acc=0.133333 macro_f1=0.108905 best_recall=P(0.70) worst_recall=A(0.00)
+[external_eval] transfer        acc=0.101389 macro_f1=0.086334 best_recall=H(0.43) worst_recall=A(0.00)
+[external_eval] deep_cnn        acc=0.116667 macro_f1=0.094621 best_recall=P(0.73) worst_recall=A(0.00)
+```
+**Status:** PASS (all 6 JSON files and confusion matrices generated in `results/paper/` and `figures/paper/`).
+
+---
+
+## P-08 — Comparison table
+**Output:** `results/paper/comparison.md`  
+**Check:** Includes all 6 frozen models (`deep_cnn`, `transfer`, `simple_cnn_aug`, `simple_cnn`, `mlp`, `logreg`) alongside Paul et al. (2020) Model 1 and Model 2 reported numbers, with explicit notes on data differences, float32 vs int8 precision, and that we did not implement the paper's model.  
+**Status:** PASS.
