@@ -26,3 +26,17 @@ numpy: 2.5.5 pandas: 3.1.2 sklearn: 1.10.0 torch: 2.5.1+cu121 cuda: True NVIDIA 
 
 ## P-05..P-07 — Skipped per updated scope
 Removed `src/paper_cnn.py` and all `paper_cnn_*` checkpoints, results, and figures; keeping the six frozen Sign Language MNIST models only.
+
+---
+
+## P-03 — External data
+**Dataset:** `danrasband/asl-alphabet-test` extracted to `data/external/` (gitignored).  
+**File:** `src/external_data.py`  
+**Command:** `.venv\Scripts\python -m src.external_data`  
+**Output:**
+```
+Loaded 720 images, shape=(720, 28, 28), dtype=uint8, range=[5, 255]
+Per-class counts (min=30, max=30): {'A': 30, ..., 'Y': 30}
+Saved sample grid: figures/paper/external_sample_grid.png
+```
+**Status:** PASS (720 images, 30 per letter, sample grid visually verified).
