@@ -79,3 +79,19 @@ Saved sample grid: figures/paper/external_sample_grid.png
 **Outputs:** `slides/presentation.pptx` (13 slides), `requirements.txt` (`python-pptx==1.0.2` added).  
 **Check:** All numbers loaded directly from `results/*.json`, `results/robustness.csv`, and `results/paper/*_external.json`; includes speaker notes (`Author: Adnan` / `Author: Ahmed`), figures, paper overview, external comparison, methodological differences, and explicit statement that 100% on Sign MNIST does not show generalization to new people or backgrounds.  
 **Status:** PASS.
+
+---
+
+## P-11 — Handoff & fresh clone verification
+**Updated:** `README.md`, `HANDOFF.md`, `run_all.py`.  
+**Command (in `scratch/fresh_clone`):** `python -m src.evaluate_final --dry-run-val`  
+**Output:**
+```
+  [logreg        ] val accuracy=0.999272 macro_f1=0.999292
+  [mlp           ] val accuracy=0.994719 macro_f1=0.994894
+  [simple_cnn    ] val accuracy=1.000000 macro_f1=1.000000
+  [simple_cnn_aug] val accuracy=1.000000 macro_f1=1.000000
+  [transfer      ] val accuracy=1.000000 macro_f1=1.000000
+  [deep_cnn      ] val accuracy=1.000000 macro_f1=1.000000
+```
+**Status:** PASS (verified from fresh clone without re-running any test evaluation).
