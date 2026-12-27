@@ -18,6 +18,8 @@ from src import (
     eda,
     error_analysis,
     evaluate_final,
+    external_data,
+    external_eval,
     gradcam,
     robustness,
     simple_cnn,
@@ -74,9 +76,13 @@ def main() -> None:
     else:
         print("Skipping test evaluation (pass --run-test without --smoke to run once).")
 
-    print("=== [9/9] B-09: Robustness & summary table ===")
+    print("=== [9/9] B-09: Robustness, external eval & summary table ===")
     if not args.smoke:
         robustness.run_robustness()
+        if external_data.EXTERNAL_DIR.exists():
+            external_eval.run_external_eval()
+        else:
+            print("Skipping external_eval (data/external/ not found).")
         df = build_results_table()
         print(df.to_string(index=False))
     else:

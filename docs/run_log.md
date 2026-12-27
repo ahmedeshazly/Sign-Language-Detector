@@ -64,3 +64,18 @@ Saved sample grid: figures/paper/external_sample_grid.png
 **Output:** `results/paper/comparison.md`  
 **Check:** Includes all 6 frozen models (`deep_cnn`, `transfer`, `simple_cnn_aug`, `simple_cnn`, `mlp`, `logreg`) alongside Paul et al. (2020) Model 1 and Model 2 reported numbers, with explicit notes on data differences, float32 vs int8 precision, and that we did not implement the paper's model.  
 **Status:** PASS.
+
+---
+
+## P-09 — Results notebook
+**Output:** `results.ipynb`  
+**Command:** `.venv\Scripts\jupyter nbconvert --to notebook --execute --inplace results.ipynb`  
+**Result:** Executed all cells without error (Restart and Run All); wrote 669,694 bytes with tables, checkpoint verification, and inline figures. Trains nothing.  
+**Status:** PASS.
+
+---
+
+## P-10 — Presentation
+**Outputs:** `slides/presentation.pptx` (13 slides), `requirements.txt` (`python-pptx==1.0.2` added).  
+**Check:** All numbers loaded directly from `results/*.json`, `results/robustness.csv`, and `results/paper/*_external.json`; includes speaker notes (`Author: Adnan` / `Author: Ahmed`), figures, paper overview, external comparison, methodological differences, and explicit statement that 100% on Sign MNIST does not show generalization to new people or backgrounds.  
+**Status:** PASS.

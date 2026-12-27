@@ -33,7 +33,17 @@ Place `sign_mnist_train.csv.gz` and `sign_mnist_test.csv.gz` in `data/` (already
 .venv\Scripts\python -m src.error_analysis
 .venv\Scripts\python -m src.gradcam
 .venv\Scripts\python -m src.robustness
+
+# Paper phase (external generalization & comparison)
+.venv\Scripts\python -m src.external_data   # preprocess data/external/ (720 imgs)
+.venv\Scripts\python -m src.external_eval   # evaluate 6 frozen models on external set
 ```
+
+## Paper Phase Deliverables
+- [docs/paper_notes.md](docs/paper_notes.md) — Summary of Paul, Mohan & Sehgal (IEEE RAICS 2020, `arXiv:2011.13741`).
+- [results/paper/comparison.md](results/paper/comparison.md) — Comparison of our 6 frozen models against the paper's reported Model 1 & Model 2 numbers.
+- [results.ipynb](results.ipynb) — Executed results notebook (loads saved models/results only; trains nothing).
+- [slides/presentation.pptx](slides/presentation.pptx) — Final 13-slide presentation deck.
 
 ## Key Rules
 - Deterministic `SEED=42`, 80/20 stratified train/val split (`21,964` / `5,491`).

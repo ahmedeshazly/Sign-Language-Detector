@@ -3,7 +3,7 @@
 - **From:** Ahmed (Person B)
 - **To:** Adnan (Person A)
 - **Date:** 2026-12-26
-- **Finished step IDs:** A-01..A-10, B-00..B-12, A-11, A-12 (all turns complete)
+- **Finished step IDs:** A-01..A-10, B-00..B-12, A-11, A-12, P-01..P-04, P-08..P-11 (P-05..P-07 skipped per updated scope)
 - **Models frozen:** yes (all 6 models evaluated once on the held-out test set via `--run-test`; do NOT re-tune)
 
 ## How to run
@@ -55,4 +55,15 @@ Adnan's pipeline is cleanly structured around `src/common.py`, which fixes `SEED
 Ahmed's `src/deep_cnn.py` implements a compact 3-stage VGG-style CNN (64/128/256 channels, two `Conv 3x3 + BN + ReLU` layers per stage) using global average pooling and `Dropout(0.4)` instead of a large flatten head, keeping `models/deep_cnn.pt` at 4.41 MB while reaching 1.000000 on both validation and test. `src/evaluate_final.py` safely enforces the single-use test rule—requiring `--run-test`, checking all six checkpoints exist, refusing to overwrite existing `*_test.json` files without `--force`, and reproducing all validation metrics via `--dry-run-val`. `src/error_analysis.py` and `src/gradcam.py` inspect the frozen test predictions (0/7,172 errors for `deep_cnn`, Grad-CAM hooked on `stage3[1][0]` at 7×7 before the final `MaxPool`), and `src/robustness.py` measures validation-only stability under brightness, rotation, and Gaussian noise (revealing strong rotation invariance but severe collapse at `sigma >= 0.1`). All metrics in `HANDOFF.md` and `slides/ahmed.md` match the raw `results/*.json` files exactly.
 
 ## Next step
-All turns complete (Turn 1, Turn 2, Turn 3). Ready for final presentation.
+All turns and paper-phase steps complete (P-01..P-04, P-08..P-11; P-05..P-07 skipped). Ready for final presentation (`slides/presentation.pptx`, `results.ipynb`, `results/paper/comparison.md`).
+
+## Paper Phase Summary (Ahmed)
+- **External Generalization (`danrasband/asl-alphabet-test`, 720 images, 30/letter):**
+  - `simple_cnn_aug`: **0.133333** (macro F1 `0.108905`)
+  - `deep_cnn`: **0.116667** (macro F1 `0.094621`)
+  - `simple_cnn`: **0.101389** (macro F1 `0.080409`)
+  - `transfer`: **0.101389** (macro F1 `0.086334`)
+  - `logreg`: **0.047222** (macro F1 `0.039572`)
+  - `mlp`: **0.040278** (macro F1 `0.039918`)
+- **Comparison (`results/paper/comparison.md`):** Paul et al. (2020) reported `70.97%` (Model 1) and `74.58%` (Model 2) on the same 720-image external set using `int8` TFLite models trained on >100k multi-domain images, whereas our `float32` models trained solely on Sign Language MNIST drop to 4%–13% under real-world cluttered backgrounds.
+- **Key Takeaway:** 100% accuracy on Sign Language MNIST does not generalize to new people or backgrounds.
