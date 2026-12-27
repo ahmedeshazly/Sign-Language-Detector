@@ -24,8 +24,5 @@ numpy: 2.5.5 pandas: 3.1.2 sklearn: 1.10.0 torch: 2.5.1+cu121 cuda: True NVIDIA 
 
 ---
 
-## P-05 — Paper CNN architecture
-**File:** `src/paper_cnn.py`  
-**Command:** `.venv\Scripts\python -m src.paper_cnn --check-params`  
-**Output:** `Total trainable parameters: 171,032` (exact match to Paul et al. 2020 Fig. 2 & Sec. IV.B).  
-**Status:** PASS.
+## P-05..P-07 — Skipped per updated scope
+Removed `src/paper_cnn.py` and all `paper_cnn_*` checkpoints, results, and figures; keeping the six frozen Sign Language MNIST models only.

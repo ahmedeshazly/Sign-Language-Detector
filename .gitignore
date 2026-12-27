@@ -10,6 +10,9 @@ __pycache__/
 # Scratch / smoke / test outputs
 scratch/
 
+# External datasets
+data/external/
+
 # OS / editor files
 .DS_Store
 Thumbs.db
